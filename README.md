@@ -24,6 +24,19 @@ nix build .#homeConfigurations.daren-x86_64-linux.activationPackage
 command -v node pnpm uv gh
 ```
 
+Home Manager configures Zsh with Oh My Zsh, Powerlevel10k, Atuin, zoxide, direnv and the shared listing aliases. To make Zsh the login shell on Omarchy, use the system binary so login keeps working independently of the Nix profile.
+
+```sh
+sudo pacman -S --needed zsh
+chsh -s /usr/bin/zsh
+```
+
+Log out and back in to refresh the desktop environment. Bash stays available. To use the same listing aliases in Bash, add this line at the end of `~/.bashrc`.
+
+```bash
+[[ -r "$HOME/.config/daren-nix/aliases.bash" ]] && source "$HOME/.config/daren-nix/aliases.bash"
+```
+
 For later changes, run `home-manager switch --flake .#daren-x86_64-linux` in this repo. If a new shell lacks PNPM_HOME, source the same session script in your login profile. Existing Omarchy packages stay installed. Use `type -a node` to see which version your shell prefers.
 
 ## Quickstart (new Mac)

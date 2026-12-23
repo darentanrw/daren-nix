@@ -1,14 +1,10 @@
 { ... }:
 
 {
-  flake.modules.darwin.direnv =
-    { username, ... }:
-    {
-      home-manager.users.${username} = {
-        programs.direnv = {
-          enable = true;
-          nix-direnv.enable = true;
-        };
-      };
+  flake.modules.home.direnv = {
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
     };
+  };
 }

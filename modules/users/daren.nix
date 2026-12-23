@@ -12,6 +12,11 @@
       home-manager.users.${username} = {
         imports = with inputs.self.modules.home; [
           development
+          listing
+          shell
+          atuin
+          zoxide
+          direnv
           node
         ];
         home.username = username;

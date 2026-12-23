@@ -23,9 +23,6 @@ let
           git
           gh
           zsh
-          atuin
-          zoxide
-          direnv
           ssh
         ]
         ++ lib.optionals work [

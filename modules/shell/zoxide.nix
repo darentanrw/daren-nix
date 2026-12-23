@@ -1,14 +1,10 @@
 { ... }:
 
 {
-  flake.modules.darwin.zoxide =
-    { username, ... }:
-    {
-      home-manager.users.${username} = {
-        programs.zoxide = {
-          enable = true;
-          enableZshIntegration = true;
-        };
-      };
+  flake.modules.home.zoxide = {
+    programs.zoxide = {
+      enable = true;
+      enableZshIntegration = true;
     };
+  };
 }

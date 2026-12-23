@@ -11,6 +11,11 @@ in
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         modules = with inputs.self.modules.home; [
           development
+          listing
+          shell
+          atuin
+          zoxide
+          direnv
           node
           t3Code
           (
@@ -21,16 +26,11 @@ in
                 homeDirectory = "/home/${username}";
                 stateVersion = "25.11";
 
-                # Keep Omarchy's shell, Git settings and desktop configuration.
+                # Keep Omarchy's Git settings and desktop configuration.
                 packages = with pkgs; [
                   config.programs.gh.package
                   inputs.rex.packages.${system}.default
                   git
-                  atuin
-                  direnv
-                  nix-direnv
-                  zoxide
-                  zsh
                 ];
               };
 
