@@ -16,6 +16,11 @@
       home.packages = [
         (pkgs.appimageTools.wrapType2 {
           inherit pname version src;
+          # The AppImage environment cannot see Omarchy's system fonts.
+          extraPkgs = p: [
+            p.adwaita-fonts
+            p.dejavu_fonts
+          ];
           extraInstallCommands = ''
             install -Dm644 ${contents}/.DirIcon "$out/share/pixmaps/t3-code.png"
           '';
