@@ -6,6 +6,11 @@
     # for packages stable lags on (gh --attach needs >= 2.99; 25.11 stops at 2.93)
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     nix-darwin = {
       url = "https://flakehub.com/f/nix-darwin/nix-darwin/0";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -34,6 +34,8 @@
           "cursor"
           "google-chrome"
           "raycast"
+          "rex-app"
+          "t3-code"
         ];
       };
     };

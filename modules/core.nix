@@ -14,13 +14,19 @@
   };
 
   config = {
-    systems = [ "aarch64-darwin" ];
+    systems = [
+      "aarch64-darwin"
+      "x86_64-linux"
+    ];
 
     perSystem =
       { pkgs, system, ... }:
       {
         devShells.default = pkgs.mkShellNoCC {
           packages = [
+            pkgs.nixfmt
+          ]
+          ++ lib.optionals pkgs.stdenv.isDarwin [
             (pkgs.writeShellApplication {
               name = "apply-nix-darwin-configuration";
               runtimeInputs = [
@@ -32,8 +38,6 @@
                 echo "> macOS config was successfully applied"
               '';
             })
-
-            pkgs.nixfmt
           ];
         };
 

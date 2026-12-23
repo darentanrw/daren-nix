@@ -1,44 +1,29 @@
 { ... }:
 
 {
-  flake.modules.darwin.node =
+  flake.modules.home.node =
     {
+      config,
       lib,
       pkgs,
-      username,
       ...
     }:
+    let
+      pnpmHome = "${config.home.homeDirectory}/.local/share/pnpm";
+    in
     {
-      home-manager.users.${username} =
-        { config, ... }:
-        let
-          pnpmHome = "${config.home.homeDirectory}/.local/share/pnpm";
-        in
-        {
-          home.packages = with pkgs; [
-            biome
-            bun
-            nodejs_24
-            pnpm
-            yarn
-          ];
+      home.sessionVariables.PNPM_HOME = pnpmHome;
+      home.sessionPath = [ pnpmHome ];
 
-          home.sessionVariables = {
-            PNPM_HOME = pnpmHome;
-          };
+      home.file."Library/Preferences/pnpm/rc" = lib.mkIf pkgs.stdenv.isDarwin {
+        text = "global-bin-dir=${pnpmHome}\n";
+      };
 
-          home.sessionPath = [
-            pnpmHome
-          ];
-
-          home.file."Library/Preferences/pnpm/rc".text = ''
-            global-bin-dir=${pnpmHome}
-          '';
-
-          programs.zsh.initContent = lib.mkBefore ''
-            export PNPM_HOME=${lib.escapeShellArg pnpmHome}
-            path=("$PNPM_HOME" $path)
-          '';
-        };
+      programs.zsh.initContent = lib.mkIf pkgs.stdenv.isDarwin (
+        lib.mkBefore ''
+          export PNPM_HOME=${lib.escapeShellArg pnpmHome}
+          path=("$PNPM_HOME" $path)
+        ''
+      );
     };
 }

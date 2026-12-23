@@ -14,7 +14,6 @@
         "notion"
         "slack"
         "visual-studio-code"
-        "t3-code"
         "dbeaver-community"
       ]
       # the readily Mac starts clean; daren's work Mac already has these installed
